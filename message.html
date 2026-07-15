@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fde9ed" />
+    <title>A Message for You ✦</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="experience-page message-page">
+    <nav class="top-nav"><a href="index.html" class="back-link">← <span>the scorecard</span></a><span class="nav-count">01 / 04</span></nav>
+    <main class="message-layout">
+      <section class="message-intro">
+        <p class="eyebrow">A LITTLE LOVE LETTER</p>
+        <h1>Hi, <em>babi.</em></h1>
+        <p>I saved this small corner of the world just for the things I want you to remember.</p>
+        <div class="heart-meter" aria-label="Love meter, completely full"><span>love meter</span><div><i></i><i></i><i></i><i></i><i></i></div><b>100%</b></div>
+      </section>
+
+      <section class="letter-area" aria-label="Interactive love letter">
+        <button class="envelope" id="envelope" aria-expanded="false" aria-controls="letter-card">
+          <span class="envelope-back"></span><span class="envelope-letter">for my favorite person<br /><small>tap to open ♡</small></span><span class="envelope-flap"></span><span class="envelope-seal">♥</span>
+        </button>
+        <article class="letter-card" id="letter-card" aria-live="polite">
+          <span class="letter-date">OUR FIRST ANNIVERSARY</span>
+          <h2>One year,<br />still my favorite<br /><em>place to be.</em></h2>
+          <p>Thank you for making ordinary days feel a little softer, sillier, and more like home. I love every version of us: the loud laughs, the sleepy calls, the tiny updates, and all the dreams we’re still collecting.</p>
+          <p>This is only the first page of a very long story. I’m so lucky that it’s ours.</p>
+          <span class="signature">always your person ♡</span>
+        </article>
+        <button class="tiny-secret" id="secret-button" type="button">psst... press for a tiny secret</button>
+        <p class="secret-reveal" id="secret-reveal" hidden>You are, quite objectively, my favorite notification. ☺</p>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

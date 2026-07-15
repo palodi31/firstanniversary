@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff5e8" />
+    <title>This Year's Snapshots ✦</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="experience-page snapshots-page">
+    <nav class="top-nav"><a href="index.html" class="back-link">← <span>the scorecard</span></a><span class="nav-count">02 / 04</span></nav>
+    <main class="snapshot-layout">
+      <header class="page-heading"><p class="eyebrow">A YEAR IN LITTLE MOMENTS</p><h1>Our <em>snapshot</em><br />album.</h1><p>Each frame holds a happy little piece of us. Tap one to remember the story.</p></header>
+      <section class="polaroid-gallery" aria-label="Our year in snapshots">
+        <button class="polaroid photo-sky" data-title="Our first little adventure" data-story="The kind of day that made even the long walk home feel like part of the fun. Add your own memory and photo here."><span class="photo-mark">☀</span><span class="photo-label">our first adventure <small>spring</small></span></button>
+        <button class="polaroid photo-pink" data-title="A very ordinary Tuesday" data-story="Somehow you made the regular days my favorites too. This is where your caption can tell the story behind the photo."><span class="photo-mark">♡</span><span class="photo-label">tiny happy day <small>summer</small></span></button>
+        <button class="polaroid photo-lilac" data-title="The laugh-until-we-cry moment" data-story="One of those completely unserious moments I never want to forget. Replace this with the story only the two of you know."><span class="photo-mark">☺</span><span class="photo-label">laughing too hard <small>august</small></span></button>
+        <button class="polaroid photo-lemon" data-title="Our favorite view" data-story="The view was beautiful, but I mostly remember who was standing beside me. Put a photo from your special place here."><span class="photo-mark">✦</span><span class="photo-label">somewhere pretty <small>autumn</small></span></button>
+        <button class="polaroid photo-blue" data-title="A soft, slow day" data-story="For the cozy days, the shared snacks, and the comfort of doing absolutely nothing together."><span class="photo-mark">☁</span><span class="photo-label">just us being us <small>winter</small></span></button>
+        <button class="polaroid photo-peach" data-title="The start of another year" data-story="And here we are: a whole year of choosing each other. The next album page is going to be even sweeter."><span class="photo-mark">♥</span><span class="photo-label">one whole year <small>today</small></span></button>
+      </section>
+      <p class="gallery-tip">✦ These are ready for your photos — replace the colored photo areas with your own images when you’re ready.</p>
+    </main>
+    <dialog class="story-dialog" id="story-dialog" aria-labelledby="story-title"><button class="dialog-close" aria-label="Close story">×</button><div class="dialog-photo" id="dialog-photo"></div><div class="dialog-copy"><p class="eyebrow">THE STORY BEHIND THE FRAME</p><h2 id="story-title"></h2><p id="story-text"></p><span>♡ our little archive</span></div></dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
