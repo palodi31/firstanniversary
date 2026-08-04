@@ -1,23 +1,20 @@
 (() => {
-  const envelope = document.querySelector('#envelope');
-  const letter = document.querySelector('#letter-card');
-  if (envelope && letter) {
-    envelope.addEventListener('click', () => {
-      envelope.classList.add('is-open');
-      envelope.setAttribute('aria-expanded', 'true');
-      window.setTimeout(() => letter.classList.add('is-visible'), 260);
-    }, { once: true });
-  }
-
-  const secretButton = document.querySelector('#secret-button');
-  const secret = document.querySelector('#secret-reveal');
-  if (secretButton && secret) {
-    secretButton.addEventListener('click', () => {
-      const isHidden = secret.hidden;
-      secret.hidden = !isHidden;
-      secretButton.textContent = isHidden ? '♡ told you so' : 'psst... press for a tiny secret';
-    });
-  }
+  const messageCanvas = document.querySelector('#message-canvas');
+  const messageCover = document.querySelector('#message-cover');
+  const messageHeart = document.querySelector('#message-heart');
+  const messageReplay = document.querySelector('#message-replay');
+  const openMessage = () => {
+    if (!messageCanvas || messageCanvas.classList.contains('is-open')) return;
+    messageCanvas.classList.add('is-open');
+    messageHeart?.setAttribute('aria-expanded', 'true');
+  };
+  const resetMessage = () => {
+    if (!messageCanvas) return;
+    messageCanvas.classList.remove('is-open');
+    messageHeart?.setAttribute('aria-expanded', 'false');
+  };
+  if (messageHeart) messageHeart.addEventListener('click', openMessage);
+  if (messageReplay) messageReplay.addEventListener('click', resetMessage);
 
   const dialog = document.querySelector('#story-dialog');
   const title = document.querySelector('#story-title');
