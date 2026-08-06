@@ -65,11 +65,13 @@
   const openMessage = () => {
     if (!messageCanvas || messageCanvas.classList.contains('is-open')) return;
     messageCanvas.classList.add('is-open');
+    document.body.classList.add('is-reading-message');
     messageHeart?.setAttribute('aria-expanded', 'true');
   };
   const resetMessage = () => {
     if (!messageCanvas) return;
     messageCanvas.classList.remove('is-open');
+    document.body.classList.remove('is-reading-message');
     messageHeart?.setAttribute('aria-expanded', 'false');
   };
   if (messageHeart) messageHeart.addEventListener('click', openMessage);
@@ -110,6 +112,7 @@
       const checked = boxes.filter((box) => box.checked).length;
       progress.textContent = `${checked} / ${boxes.length} done`;
       completion.hidden = checked !== boxes.length;
+      checklist.closest('.checklist-paper')?.classList.toggle('is-complete', checked === boxes.length);
       const state = Object.fromEntries(boxes.map((box) => [box.dataset.item, box.checked]));
       try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Storage is optional. */ }
     };

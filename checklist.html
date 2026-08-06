@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#eaf3f5" />
+    <link rel="icon" type="image/svg+xml" href="assets/our-heart.svg" />
     <title>Date Night Checklist ✦</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +16,7 @@
     <main class="checklist-layout">
       <section class="date-intro"><p class="eyebrow">MISSION: HAVE THE SWEETEST NIGHT</p><h1>Our date<br />night <em>plan.</em></h1><p>Tap the little boxes as we go. No pressure, just a few ingredients for a perfect us-night.</p><div class="date-stamp"><span>DATE NIGHT</span><b>♡</b><span>YOU + ME</span></div></section>
       <section class="checklist-paper" aria-label="Date night checklist">
-        <div class="paper-top"><span>the official us-date checklist</span><span id="progress-label">0 / 8 done</span></div>
+        <div class="paper-top"><span>the official us-date checklist</span><span id="progress-label" aria-live="polite">0 / 10 done</span></div>
         <ul id="date-checklist">
           <li><label><input type="checkbox" data-item="dress-up" /><span class="box"></span><span class="item-icon">👗</span><span>Wear something that makes you comfortable</span></label></li>
           <li><label><input type="checkbox" data-item="flowers" /><span class="box"></span><span class="item-icon">✿</span><span>Bring a tiny surprise for each other</span></label></li>
@@ -23,12 +24,12 @@
           <li><label><input type="checkbox" data-item="photos" /><span class="box"></span><span class="item-icon">📸</span><span>Take at least three silly photos</span></label></li>
           <li><label><input type="checkbox" data-item="walk" /><span class="box"></span><span class="item-icon">☾</span><span>Take a slow after-dinner walk</span></label></li>
           <li><label><input type="checkbox" data-item="playlist" /><span class="box"></span><span class="item-icon">♫</span><span>Play our songs (and sing badly)</span></label></li>
-          <li><label><input type="checkbox" data-item="dance" /><span class="box"></span><span class="item-icon">♬</span><span>Slow dance together, even if it’s just in the kitchen</span></label></li>
+          <li><label><input type="checkbox" data-item="dance" /><span class="box"></span><span class="item-icon">♬</span><span>Slow dance together, even in the kitchen</span></label></li>
           <li><label><input type="checkbox" data-item="wish" /><span class="box"></span><span class="item-icon">✦</span><span>Make one wish for year two</span></label></li>
           <li><label><input type="checkbox" data-item="love" /><span class="box"></span><span class="item-icon">♥</span><span>Make love and keep the night all ours</span></label></li>
           <li><label><input type="checkbox" data-item="cuddles" /><span class="box"></span><span class="item-icon">♡</span><span>End with the warmest, tightest cuddles</span></label></li>
         </ul>
-        <p class="completion-note" id="completion-note" hidden>Checklist complete! Best date ever, obviously. ♡</p>
+        <p class="completion-note" id="completion-note" aria-live="polite" hidden>Checklist complete! Best date ever, obviously. ♡</p>
       </section>
     </main>
     <audio id="background-music" loop preload="metadata" autoplay>
