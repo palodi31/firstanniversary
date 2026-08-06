@@ -1,4 +1,63 @@
 (() => {
+  const music = document.querySelector('#background-music');
+  const musicToggle = document.querySelector('#music-toggle');
+  const musicPreferenceKey = 'our-anniversary-music-preference';
+  const musicPositionKey = 'our-anniversary-music-position';
+  let musicStarted = false;
+  let musicAllowed = true;
+
+  const updateMusicControl = (isPlaying) => {
+    if (!musicToggle) return;
+    musicToggle.classList.toggle('is-playing', isPlaying);
+    musicToggle.setAttribute('aria-pressed', String(isPlaying));
+    musicToggle.setAttribute('aria-label', isPlaying ? 'Pause our song' : 'Play our song');
+    const label = musicToggle.querySelector('.music-label');
+    if (label) label.textContent = isPlaying ? 'our song is playing' : 'play our song';
+  };
+
+  const playMusic = () => {
+    if (!music) return;
+    music.volume = 0.35;
+    music.play().then(() => {
+      musicStarted = true;
+      updateMusicControl(true);
+      try { localStorage.setItem(musicPreferenceKey, 'playing'); } catch { /* Storage is optional. */ }
+    }).catch(() => updateMusicControl(false));
+  };
+
+  if (music) {
+    try {
+      const savedPosition = Number(sessionStorage.getItem(musicPositionKey));
+      if (Number.isFinite(savedPosition) && savedPosition > 0) {
+        music.addEventListener('loadedmetadata', () => { music.currentTime = savedPosition; }, { once: true });
+      }
+      musicAllowed = localStorage.getItem(musicPreferenceKey) !== 'paused';
+      if (musicAllowed) playMusic();
+    } catch { playMusic(); }
+
+    window.addEventListener('pagehide', () => {
+      try { sessionStorage.setItem(musicPositionKey, String(music.currentTime)); } catch { /* Storage is optional. */ }
+    });
+    document.addEventListener('pointerdown', () => {
+      if (musicAllowed && !musicStarted && music.paused) playMusic();
+    }, { once: true });
+  }
+
+  if (musicToggle && music) {
+    musicToggle.addEventListener('click', () => {
+      if (music.paused) {
+        musicAllowed = true;
+        playMusic();
+      } else {
+        music.pause();
+        musicStarted = false;
+        musicAllowed = false;
+        updateMusicControl(false);
+        try { localStorage.setItem(musicPreferenceKey, 'paused'); } catch { /* Storage is optional. */ }
+      }
+    });
+  }
+
   const messageCanvas = document.querySelector('#message-canvas');
   const messageCover = document.querySelector('#message-cover');
   const messageHeart = document.querySelector('#message-heart');
