@@ -81,11 +81,17 @@
   const title = document.querySelector('#story-title');
   const story = document.querySelector('#story-text');
   const dialogPhoto = document.querySelector('#dialog-photo');
+  const dialogImage = document.querySelector('#dialog-image');
   document.querySelectorAll('.polaroid').forEach((card) => {
     card.addEventListener('click', () => {
       title.textContent = card.dataset.title;
       story.textContent = card.dataset.story;
       dialogPhoto.style.backgroundColor = getComputedStyle(card).getPropertyValue('--photo-color');
+      const image = card.querySelector('.snapshot-image');
+      if (dialogImage && image) {
+        dialogImage.src = image.currentSrc || image.src;
+        dialogImage.alt = image.alt;
+      }
       dialog.showModal();
     });
   });
